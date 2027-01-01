@@ -30,6 +30,7 @@ unsigned long timerStartForHAdiscovery = 1;
 #endif
 bool manual1 = false;
 bool manual2 = false;
+bool manual3 = false;
 unsigned long lastCmnd = 0;
 
 void callback(char *topic, byte *payload, unsigned int length);
@@ -94,11 +95,14 @@ bool checkMQTTconnection() {
     // Subscriptions
     mqttClient.subscribe(MQTTCMNDPWMMANUAL1);
     mqttClient.subscribe(MQTTCMNDPWMMANUAL2);
+    mqttClient.subscribe(MQTTCMNDPWMMANUAL3);
     mqttClient.subscribe(MQTTCMNDMANUAL1);
     mqttClient.subscribe(MQTTCMNDMANUAL2);
+    mqttClient.subscribe(MQTTCMNDMANUAL3);
     mqttClient.subscribe(MQTTCMNDPWM);
     mqttClient.subscribe(MQTTCMNDINIT1);
     mqttClient.subscribe(MQTTCMNDINIT2);
+    mqttClient.subscribe(MQTTCMNDINIT3);
     #if defined(useOTAUpdate)
     mqttClient.subscribe(MQTTCMNDOTA);
     #endif
@@ -150,6 +154,11 @@ bool mqtt_publish_stat_pwmManual2()
   return publishMQTTMessage(MQTTSTATPWMMANUAL2, String(pwmManual2).c_str());
 };
 
+bool mqtt_publish_stat_pwmManual3()
+{
+  return publishMQTTMessage(MQTTSTATPWMMANUAL3, String(pwmManual3).c_str());
+};
+
 bool mqtt_publish_stat_pwm1()
 {
   return publishMQTTMessage(MQTTSTATPWM1, ((String)getPWMvalue(PWMCHANNEL1)).c_str());
@@ -158,6 +167,11 @@ bool mqtt_publish_stat_pwm1()
 bool mqtt_publish_stat_pwm2()
 {
   return publishMQTTMessage(MQTTSTATPWM2, ((String)getPWMvalue(PWMCHANNEL2)).c_str());
+};
+
+bool mqtt_publish_stat_pwm3()
+{
+  return publishMQTTMessage(MQTTSTATPWM3, ((String)getPWMvalue(PWMCHANNEL3)).c_str());
 };
 
 bool mqtt_publish_stat_ota()
@@ -175,6 +189,11 @@ bool mqtt_publish_stat_init2()
   return publishMQTTMessage(MQTTSTATINIT2, String(pwmInit2).c_str());
 };
 
+bool mqtt_publish_stat_init3()
+{
+  return publishMQTTMessage(MQTTSTATINIT3, String(pwmInit3).c_str());
+};
+
 bool mqtt_publish_stat_manual1()
 {
   return publishMQTTMessage(MQTTSTATMANUAL1, "OFF");
@@ -185,6 +204,11 @@ bool mqtt_publish_stat_manual2()
   return publishMQTTMessage(MQTTSTATMANUAL2, "OFF");
 };
 
+bool mqtt_publish_stat_manual3()
+{
+  return publishMQTTMessage(MQTTSTATMANUAL3, "OFF");
+};
+
 #ifdef useHomeassistantMQTTDiscovery
 bool mqtt_publish_hass_discovery()
 {
@@ -192,30 +216,36 @@ bool mqtt_publish_hass_discovery()
   bool error = false;
   error = error || !publishMQTTMessage(HASSNUMBERPWMMANUAL1DISCOVERYTOPIC, HASSNUMBERPWMMANUAL1DISCOVERYPAYLOAD);
   error = error || !publishMQTTMessage(HASSNUMBERPWMMANUAL2DISCOVERYTOPIC, HASSNUMBERPWMMANUAL2DISCOVERYPAYLOAD);
+  error = error || !publishMQTTMessage(HASSNUMBERPWMMANUAL3DISCOVERYTOPIC, HASSNUMBERPWMMANUAL3DISCOVERYPAYLOAD);
   error = error || !publishMQTTMessage(HASSSENSORRPM1DISCOVERYTOPIC, HASSSENSORRPM1DISCOVERYPAYLOAD);
   error = error || !publishMQTTMessage(HASSSENSORRPM2DISCOVERYTOPIC, HASSSENSORRPM2DISCOVERYPAYLOAD);
+  error = error || !publishMQTTMessage(HASSSENSORRPM3DISCOVERYTOPIC, HASSSENSORRPM3DISCOVERYPAYLOAD);
   error = error || !publishMQTTMessage(HASSSENSORPWM1DISCOVERYTOPIC, HASSSENSORPWM1DISCOVERYPAYLOAD);
   error = error || !publishMQTTMessage(HASSSENSORPWM2DISCOVERYTOPIC, HASSSENSORPWM2DISCOVERYPAYLOAD);
+  error = error || !publishMQTTMessage(HASSSENSORPWM3DISCOVERYTOPIC, HASSSENSORPWM3DISCOVERYPAYLOAD);
   error = error || !publishMQTTMessage(HASSSWITCHOTADISCOVERYTOPIC, HASSSWITCHOTADISCOVERYPAYLOAD);
   error = error || !publishMQTTMessage(HASSSWITCHMANUAL1DISCOVERYTOPIC, HASSSWITCHMANUAL1DISCOVERYPAYLOAD);
   error = error || !publishMQTTMessage(HASSSWITCHMANUAL2DISCOVERYTOPIC, HASSSWITCHMANUAL2DISCOVERYPAYLOAD);
+  error = error || !publishMQTTMessage(HASSSWITCHMANUAL3DISCOVERYTOPIC, HASSSWITCHMANUAL3DISCOVERYPAYLOAD);
   error = error || !publishMQTTMessage(HASSBUTTONRESTARTDISCOVERYTOPIC, HASSBUTTONRESTARTDISCOVERYPAYLOAD);
   error = error || !publishMQTTMessage(HASSSENSORIPDISCOVERYTOPIC, HASSSENSORIPDISCOVERYPAYLOAD);
   error = error || !publishMQTTMessage(HASSSENSORMACDISCOVERYTOPIC, HASSSENSORMACDISCOVERYPAYLOAD);
   error = error || !publishMQTTMessage(HASSSENSORRSSIDISCOVERYTOPIC, HASSSENSORRSSIDISCOVERYPAYLOAD);
   error = error || !publishMQTTMessage(HASSSENSORHOSTNAMEDISCOVERYTOPIC, HASSSENSORHOSTNAMEDISCOVERYPAYLOAD);
-  error = error || !publishMQTTMessage(HASSSENSORACPITZDISCOVERYTOPIC, HASSSENSORACPITZDISCOVERYPAYLOAD);
-  error = error || !publishMQTTMessage(HASSSENSORR8169_1DISCOVERYTOPIC, HASSSENSORR8169_1DISCOVERYPAYLOAD);
-  error = error || !publishMQTTMessage(HASSSENSORCOMPOSITEDISCOVERYTOPIC, HASSSENSORCOMPOSITEDISCOVERYPAYLOAD);
-  error = error || !publishMQTTMessage(HASSSENSOR8169_2DISCOVERYTOPIC, HASSSENSOR8169_2DISCOVERYPAYLOAD);
-  error = error || !publishMQTTMessage(HASSSENSORTCTLDISCOVERYTOPIC, HASSSENSORTCTLDISCOVERYPAYLOAD);
-  error = error || !publishMQTTMessage(HASSSENSORSPD5118DISCOVERYTOPIC, HASSSENSORSPD5118DISCOVERYPAYLOAD);
-  error = error || !publishMQTTMessage(HASSSENSORSPD5118_1DISCOVERYTOPIC, HASSSENSORSPD5118_1DISCOVERYPAYLOAD);
-  error = error || !publishMQTTMessage(HASSSENSOREDGEDISCOVERYTOPIC, HASSSENSOREDGEDISCOVERYPAYLOAD);
+//  error = error || !publishMQTTMessage(HASSSENSORACPITZDISCOVERYTOPIC, HASSSENSORACPITZDISCOVERYPAYLOAD);
+//  error = error || !publishMQTTMessage(HASSSENSORR8169_1DISCOVERYTOPIC, HASSSENSORR8169_1DISCOVERYPAYLOAD);
+//  error = error || !publishMQTTMessage(HASSSENSORCOMPOSITEDISCOVERYTOPIC, HASSSENSORCOMPOSITEDISCOVERYPAYLOAD);
+//  error = error || !publishMQTTMessage(HASSSENSOR8169_2DISCOVERYTOPIC, HASSSENSOR8169_2DISCOVERYPAYLOAD);
+//  error = error || !publishMQTTMessage(HASSSENSORTCTLDISCOVERYTOPIC, HASSSENSORTCTLDISCOVERYPAYLOAD);
+//  error = error || !publishMQTTMessage(HASSSENSORSPD5118DISCOVERYTOPIC, HASSSENSORSPD5118DISCOVERYPAYLOAD);
+//  error = error || !publishMQTTMessage(HASSSENSORSPD5118_1DISCOVERYTOPIC, HASSSENSORSPD5118_1DISCOVERYPAYLOAD);
+//  error = error || !publishMQTTMessage(HASSSENSOREDGEDISCOVERYTOPIC, HASSSENSOREDGEDISCOVERYPAYLOAD);
   error = error || !publishMQTTMessage(HASSSWITCHMANUAL1DISCOVERYTOPIC, HASSSWITCHMANUAL1DISCOVERYPAYLOAD);
   error = error || !publishMQTTMessage(HASSSWITCHMANUAL2DISCOVERYTOPIC, HASSSWITCHMANUAL2DISCOVERYPAYLOAD);
+  error = error || !publishMQTTMessage(HASSSWITCHMANUAL3DISCOVERYTOPIC, HASSSWITCHMANUAL3DISCOVERYPAYLOAD);
   error = error || !publishMQTTMessage(HASSNUMBERPWMINIT1DISCOVERYTOPIC, HASSNUMBERPWMINIT1DISCOVERYPAYLOAD);
   error = error || !publishMQTTMessage(HASSNUMBERPWMINIT2DISCOVERYTOPIC, HASSNUMBERPWMINIT2DISCOVERYPAYLOAD);
+  error = error || !publishMQTTMessage(HASSNUMBERPWMINIT3DISCOVERYTOPIC, HASSNUMBERPWMINIT3DISCOVERYPAYLOAD);
   if (!error)
   {
     delay(1000);
@@ -225,11 +255,14 @@ bool mqtt_publish_hass_discovery()
   error = error || !publishMQTTMessage(HASSFANSTATUSTOPIC, HASSSTATUSONLINEPAYLOAD);
   error = error || !mqtt_publish_stat_pwmManual1();
   error = error || !mqtt_publish_stat_pwmManual2();
+  error = error || !mqtt_publish_stat_pwmManual3();
   error = error || !mqtt_publish_stat_manual1();
   error = error || !mqtt_publish_stat_manual2();
+  error = error || !mqtt_publish_stat_manual3();
   error = error || !mqtt_publish_stat_ota();
   error = error || !mqtt_publish_stat_init1();
   error = error || !mqtt_publish_stat_init2();
+  error = error || !mqtt_publish_stat_init3();
   error = error || !mqtt_publish_tele2();
   error = error || !mqtt_publish_tele3();
   error = error || !mqtt_publish_tele4();
@@ -268,6 +301,8 @@ bool mqtt_publish_tele2()
   payload += getPWMvalue(PWMCHANNEL1);
   payload += ",\"pwm2\":";
   payload += getPWMvalue(PWMCHANNEL2);
+  payload += ",\"pwm3\":";
+  payload += getPWMvalue(PWMCHANNEL3);
   payload += "}";
   if (payload != "{}")
     error = !publishMQTTMessage(MQTTTELESTATE2, payload.c_str());
@@ -339,11 +374,14 @@ void callback(char *topic, byte *payload, unsigned int length)
   String topicCmndPwm(MQTTCMNDPWM);
   String topicCmndPwmManual1(MQTTCMNDPWMMANUAL1);
   String topicCmndPwmManual2(MQTTCMNDPWMMANUAL2);
+  String topicCmndPwmManual3(MQTTCMNDPWMMANUAL3);
   String topicCmndRestart(MQTTCMNDRESTART);
   String topicCmndManual1(MQTTCMNDMANUAL1);
   String topicCmndManual2(MQTTCMNDMANUAL2);
+  String topicCmndManual3(MQTTCMNDMANUAL3);
   String topicCmndInit1(MQTTCMNDINIT1);
   String topicCmndInit2(MQTTCMNDINIT2);
+  String topicCmndInit3(MQTTCMNDINIT3);
 #if defined(useOTAUpdate)
   String topicCmndOTA(MQTTCMNDOTA);
 #endif
@@ -393,6 +431,27 @@ void callback(char *topic, byte *payload, unsigned int length)
     }
   }
 
+  if (topicReceived == topicCmndManual3)
+  {
+    if (strPayload == "ON")
+    {
+      Log.printf("Setting pwm manually ON via mqtt\r\n");
+      manual3 = true;
+      publishMQTTMessage(MQTTSTATMANUAL3, "ON");
+      setPWMvalue(PWMCHANNEL3, pwmManual3);
+    }
+    else if (strPayload == "OFF")
+    {
+      Log.printf("Fan 3 manual OFF via mqtt\r\n");
+      manual3 = false;
+      publishMQTTMessage(MQTTSTATMANUAL3, "OFF");
+    }
+    else
+    {
+      Log.printf("Payload %s not supported\r\n", strPayload.c_str());
+    }
+  }
+
   if (topicReceived == topicCmndPwmManual1)
   {
     Log.printf("Setting pwmManual1 via mqtt\r\n");
@@ -415,14 +474,26 @@ void callback(char *topic, byte *payload, unsigned int length)
     mqtt_publish_stat_pwmManual2();
   }
 
+  else if (topicReceived == topicCmndPwmManual3)
+  {
+    Log.printf("Setting pwmManual3 via mqtt\r\n");
+    int num_int = ::atoi(strPayload.c_str());
+    Log.printf("new pwmManual3: %d\r\n", num_int);
+    setManual3(num_int);
+    if (manual3)
+      setPWMvalue(PWMCHANNEL3, num_int);
+    mqtt_publish_stat_pwmManual3();
+  }
+
   if (topicReceived == topicCmndPwm)
   {
-    Log.printf("Setting pwm via mqtt\r\n");
-    int pwm1 = 0, pwm2 = 0;
-    if (sscanf(strPayload.c_str(), "%d,%d", &pwm1, &pwm2) == 2) 
+    // Log.printf("Setting pwm via mqtt\r\n");
+    int pwm1 = 0, pwm2 = 0, pwm3 = 0;
+    if (sscanf(strPayload.c_str(), "%d,%d,%d", &pwm1, &pwm2, &pwm3) == 3)
     {
       if (!manual1) setPWMvalue(PWMCHANNEL1, pwm1);
       if (!manual2) setPWMvalue(PWMCHANNEL2, pwm2);
+      if (!manual3) setPWMvalue(PWMCHANNEL3, pwm3);
       lastCmnd = millis();
     } 
     else 
@@ -447,6 +518,15 @@ void callback(char *topic, byte *payload, unsigned int length)
     Log.printf("new pwmInit2: %d\r\n", num_int);
     setPwmInit2(num_int);
     publishMQTTMessage(MQTTSTATINIT2, String(num_int).c_str());
+  }
+
+  else if (topicReceived == topicCmndInit3)
+  {
+    Log.printf("Setting pwmInit3 via mqtt\r\n");
+    int num_int = ::atoi(strPayload.c_str());
+    Log.printf("new pwmInit3: %d\r\n", num_int);
+    setPwmInit3(num_int);
+    publishMQTTMessage(MQTTSTATINIT3, String(num_int).c_str());
   }
 
   else if (topicReceived == topicCmndRestart)
@@ -506,4 +586,5 @@ void cmndTimeoutAction(void) {
   Log.printf("CNMD Timeout, setting to MANUAL\r\n");
   setPWMvalue(PWMCHANNEL1, pwmInit1);
   setPWMvalue(PWMCHANNEL2, pwmInit2);
+  setPWMvalue(PWMCHANNEL3, pwmInit3);
 }

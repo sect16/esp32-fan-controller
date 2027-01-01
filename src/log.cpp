@@ -10,6 +10,10 @@
 #include "TelnetStream.h"
 #endif
 
+extern int pwmManual1;
+extern int pwmManual2;
+extern int pwmManual3;
+
 // https://www.learncpp.com/cpp-tutorial/class-code-and-header-files/
 
 LogStreamClass::LogStreamClass(void) {
@@ -74,6 +78,10 @@ size_t LogStreamClass::printf(const char * format, ...) {
 
 LogStreamClass Log;
 
-void doLog(void){
-  Log.printf("rpm1 = %d, rpm2 = %d, pwm1 = %d, pwm2 = %d manual1 = %s manual2 = %s\r\n", rpm[0], rpm[1], getPWMvalue(PWMCHANNEL1), getPWMvalue(PWMCHANNEL2), manual1 ? "true" : "false", manual2 ? "true" : "false");
+void doLog(void) {
+  Log.printf(
+      "rpm1 = %d, rpm2 = %d, rpm3 = %d, pwm1 = %d, pwm2 = %d, pwm3 = %d manual1 = %s manual2 = %s manual3 = %s\r\n",
+      rpm[0], rpm[1], rpm[2],
+      getPWMvalue(PWMCHANNEL1), getPWMvalue(PWMCHANNEL2), getPWMvalue(PWMCHANNEL3),
+      manual1 ? "true" : "false", manual2 ? "true" : "false", manual3 ? "true" : "false");
 }

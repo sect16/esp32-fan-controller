@@ -8,10 +8,10 @@ bool mqtt_publish_tele4(void);
 
 bool mqtt_publish_stat_pwmManual1();
 bool mqtt_publish_stat_pwmManual2();
-bool mqtt_publish_stat_manual();
-bool mqtt_publish_stat_pwmInit();
+bool mqtt_publish_stat_pwmManual3();
 bool mqtt_publish_stat_pwmInit1();
 bool mqtt_publish_stat_pwmInit2();
+bool mqtt_publish_stat_pwmInit3();
 void cmndTimeoutAction(void);
 
 #ifdef useShutdownButton
@@ -27,6 +27,7 @@ extern unsigned long timerStartForHAdiscovery;
 extern unsigned long lastCmnd;
 extern bool manual1;
 extern bool manual2;
+extern bool manual3;
 bool mqtt_publish_hass_discovery();
 #endif
 #endif

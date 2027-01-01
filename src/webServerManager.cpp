@@ -21,7 +21,7 @@ static const char PAGE[] PROGMEM = R"rawliteral(
 
 <h1>ESP32 Maintenance</h1>
 
-<h2>Firmware Upload</h2>
+<h2>Upload firmware.bin</h2>
 <!-- Fixed form: added POST method, target action, and multipart encoding -->
 <form method="POST" action="/upload" enctype="multipart/form-data">
     <input type="file" name="firmware" required>
